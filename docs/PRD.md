@@ -131,9 +131,4 @@ Kontrol mouse & sentuh, tabel shortcut lengkap, ringkasan konsep grafika & catat
 | Luaran | Isi |
 |--------|-----|
 | GitHub Repository | Source code, `README.md`, `docs/PRD.md`, `docs/DESIGN.md`, `docs/TEST_CHECKLIST.md`, `docs/screenshots/` |
-| Presentasi (15 menit) | Latar belakang, kebutuhan, desain, implementasi grafika, demo live, tanya-jawab |
-| Video Demonstrasi | Kamera, klik planet, pencahayaan, skala, partikel/shader, bantuan |
 | URL Deploy | GitHub Pages / Vercel *(diisi di `README.md` setelah deploy)* |
-
-## 9. Stretch Goals
-Pluto & sabuk Kuiper, bayangan cincin Saturnus, grid/ruler jarak, mode perbandingan skala astronomi nyata, dan audio/WebXR.
