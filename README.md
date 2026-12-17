@@ -239,22 +239,22 @@ Sumber pasti dan lisensi per berkas masih perlu diverifikasi oleh tim *(catatan 
 
 | File Tekstur | Sumber (URL) | Lisensi |
 | --- | --- | --- |
-| `public/textures/sun.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/mercury.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/venus.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/venus_atmosphere.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/earth_daymap.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/earth_nightmap.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/earth_normal_map.tif` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/earth_specular_map.tif` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/earth_clouds.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/moon.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/mars.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/jupiter.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/saturn.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/saturn_ring_alpha.png` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/uranus.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
-| `public/textures/stars_milky_way.jpg` | TODO: verifikasi URL sumber (indikasi awal: Solar System Scope) | TODO: verifikasi |
+| `public/textures/sun.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/mercury.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/venus.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/venus_atmosphere.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/earth_daymap.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/earth_nightmap.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/earth_normal_map.tif` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/earth_specular_map.tif` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/earth_clouds.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/moon.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/mars.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/jupiter.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/saturn.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/saturn_ring_alpha.png` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/uranus.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/stars_milky_way.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
 
 ### Pustaka & Font Pihak Ketiga
 
