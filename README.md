@@ -7,6 +7,15 @@ Simulasi tata surya 3D interaktif berbasis web untuk Final Project mata kuliah G
 ![License](https://img.shields.io/badge/License-TODO-lightgrey)
 ![Live Demo](https://img.shields.io/badge/Live%20Demo-TODO-orange)
 
+## Anggota
+
+| Nama | NRP |
+| --- | --- |
+| Abdurrahman Arrafi Ravsan Zarnadi | 5025241241 |
+| Dzuhrillah Hendraines | 5025221107 |
+| Muhammad Sayyidil Anam | 5025241267 |
+
+
 ## Tangkapan Layar & Live Demo
 
 **Live Demo:** TODO: isi URL deploy
@@ -265,14 +274,6 @@ AI generatif digunakan sebagai alat bantu selama pengembangan proyek ini. Seluru
 
 - **Alat yang dipakai:** TODO: isi nama alat AI yang digunakan oleh tim (misalnya Gemini / ChatGPT / GitHub Copilot).
 - **Bagian yang dibantu:** TODO: lengkapi rincian spesifik bagian yang dibantu (misalnya perancangan struktur modul awal, penulisan shader GLSL Matahari dan injeksi *nightmap* Bumi, dekoder TIFF, serta perapian tata letak CSS responsif dan audit aksesibilitas).
-
-## Pembagian Tugas Tim
-
-| Nama | NRP | Modul / File yang Dipegang |
-| --- | --- | --- |
-| TODO: Anggota 1 | TODO | TODO (saran desain: `src/main.js`, `src/scene/createScene.js`, `src/scene/createLights.js`, `src/shaders/sunShader.js`, `vite.config.js`) |
-| TODO: Anggota 2 | TODO | TODO (saran desain: `src/data/planetsData.js`, `src/scene/createSolarSystem.js`, `src/scene/createParticles.js`, `src/utils/textureGenerator.js`, `public/textures/`) |
-| TODO: Anggota 3 | TODO | TODO (saran desain: `src/interactions/raycaster.js`, `src/interactions/keyboard.js`, `src/interactions/uiController.js`, `index.html`, `src/style.css`, `docs/`) |
 
 ## Pengujian
 
