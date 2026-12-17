@@ -268,8 +268,8 @@ Sumber pasti dan lisensi per berkas masih perlu diverifikasi oleh tim *(catatan 
 
 AI generatif digunakan sebagai alat bantu selama pengembangan proyek ini. Seluruh anggota kelompok memahami dan telah meninjau seluruh kode yang digunakan dalam repositori ini.
 
-- **Alat yang dipakai:** TODO: isi nama alat AI yang digunakan oleh tim (misalnya Gemini / ChatGPT / GitHub Copilot).
-- **Bagian yang dibantu:** TODO: lengkapi rincian spesifik bagian yang dibantu (misalnya perancangan struktur modul awal, penulisan shader GLSL Matahari dan injeksi *nightmap* Bumi, dekoder TIFF, serta perapian tata letak CSS responsif dan audit aksesibilitas).
+- **Alat yang dipakai:** Gemini dan Claude
+- **Bagian yang dibantu:** Perapian Kode, Layout UI, Fix Bug Shader GSLS, Perbaikan Penerapan Texture Planet,dan Perbaikan Struktur Kerangka Project
 
 ## Pengujian
 
@@ -284,7 +284,6 @@ Pengujian fungsional dan visual dilakukan melalui build produksi Vite serta peng
 
 ## Lisensi
 
-- **Kode sumber:** TODO: pilih lisensi (belum terdapat berkas `LICENSE` pada repositori ini).
 - **Aset tekstur:** Merujuk pada tabel [Sumber Aset & Kredit](#sumber-aset--kredit) di atas.
 
 ## Dokumen Terkait
