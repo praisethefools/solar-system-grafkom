@@ -268,7 +268,7 @@ Seluruh berkas tekstur di `public/textures/` berasal dari Solar System Scope den
 
 ## Penggunaan AI
 
-AI generatif digunakan sebagai alat bantu selama pengembangan proyek ini. Seluruh anggota kelompok memahami dan telah meninjau seluruh kode yang digunakan dalam repositori ini.
+AI generatif digunakan sebagai alat bantu selama pengembangan proyek ini.
 
 - **Alat yang dipakai:** Gemini dan Claude
 - **Bagian yang dibantu:** Perapian Kode, Layout UI, Fix Bug Shader GSLS, Perbaikan Penerapan Texture Planet,dan Perbaikan Struktur Kerangka Project
