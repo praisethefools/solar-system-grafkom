@@ -100,6 +100,9 @@ export const CELESTIAL_BODIES = [
     tilt: 23.4,
     orbitalPeriodDays: 365.25,
     texture: 'earth_daymap.jpg',
+    nightTexture: 'earth_nightmap.jpg',
+    normalTexture: 'earth_normal_map.tif',
+    specularTexture: 'earth_specular_map.tif',
     cloudsTexture: 'earth_clouds.jpg',
     fallbackColor: '#2f6fd0',
     facts: [

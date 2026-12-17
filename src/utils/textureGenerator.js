@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { TIFFLoader } from 'three/examples/jsm/loaders/TIFFLoader.js';
+import UTIF from 'three/examples/jsm/libs/utif.module.js';
 
 function createPRNG(seed) {
   let state = seed >>> 0;
@@ -213,4 +215,149 @@ export function loadBodyTexture(filename, id, fallbackColor, manager, onReady) {
   );
 
   return fallback;
+}
+
+async function decodeDeflateTiffToTexture(url, colorSpace) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  const buffer = await response.arrayBuffer();
+  const ifds = UTIF.decode(buffer);
+  const img = ifds[0];
+  if (!img) {
+    throw new Error('Missing TIFF IFD');
+  }
+
+  const width = img.t256?.[0];
+  const height = img.t257?.[0];
+  const cmpr = img.t259 ? img.t259[0] : 1;
+  const spp = img.t277 ? img.t277[0] : 1;
+  const bps = img.t258 ? img.t258[0] : 8;
+  const soff = img.t273;
+  const bcnt = img.t279;
+
+  if (
+    !width ||
+    !height ||
+    cmpr !== 8 ||
+    bps !== 8 ||
+    (spp !== 1 && spp !== 3 && spp !== 4) ||
+    !soff ||
+    !bcnt ||
+    typeof DecompressionStream === 'undefined'
+  ) {
+    return null;
+  }
+
+  const rps = Math.min(img.t278 ? img.t278[0] : height, height);
+  const predictor = img.t317 ? img.t317[0] : 1;
+  const rowBytes = width * spp;
+
+  // Downsample huge 8K TIFFs to 2048px wide so GPU memory stays light.
+  const outW = Math.min(width, 2048);
+  const outH = Math.max(1, Math.round((outW / width) * height));
+  const { canvas, ctx } = makeCanvas(outW, outH);
+  const outImg = ctx.createImageData(outW, outH);
+  const dst = outImg.data;
+
+  const srcRowToDestRows = new Array(height);
+  for (let dy = 0; dy < outH; dy++) {
+    const sy = Math.min(height - 1, Math.floor(((dy + 0.5) * height) / outH));
+    if (!srcRowToDestRows[sy]) srcRowToDestRows[sy] = [];
+    srcRowToDestRows[sy].push(dy);
+  }
+
+  for (let i = 0; i < soff.length; i++) {
+    const yStart = i * rps;
+    if (yStart >= height) break;
+    const stripRows = Math.min(rps, height - yStart);
+
+    const compressed = new Uint8Array(buffer, soff[i], bcnt[i]);
+    const inflated = await new Response(
+      new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'))
+    ).arrayBuffer();
+    const stripBytes = new Uint8Array(inflated);
+
+    for (let r = 0; r < stripRows; r++) {
+      const rowOff = r * rowBytes;
+      if (predictor === 2) {
+        for (let j = spp; j < rowBytes; j++) {
+          stripBytes[rowOff + j] = (stripBytes[rowOff + j] + stripBytes[rowOff + j - spp]) & 0xff;
+        }
+      }
+
+      const destRows = srcRowToDestRows[yStart + r];
+      if (!destRows) continue;
+
+      for (const dy of destRows) {
+        const dstRowOff = dy * outW * 4;
+        for (let dx = 0; dx < outW; dx++) {
+          const sx = Math.min(width - 1, Math.floor(((dx + 0.5) * width) / outW));
+          const sOff = rowOff + sx * spp;
+          const dOff = dstRowOff + dx * 4;
+          if (spp === 1) {
+            const v = stripBytes[sOff];
+            dst[dOff] = v;
+            dst[dOff + 1] = v;
+            dst[dOff + 2] = v;
+          } else {
+            dst[dOff] = stripBytes[sOff];
+            dst[dOff + 1] = stripBytes[sOff + 1];
+            dst[dOff + 2] = stripBytes[sOff + 2];
+          }
+          dst[dOff + 3] = 255;
+        }
+      }
+    }
+  }
+
+  ctx.putImageData(outImg, 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = colorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Loads an optional auxiliary texture (JPG/PNG or TIFF) without throwing if missing.
+ */
+export function loadOptionalTexture(filename, colorSpace, manager, onReady) {
+  if (!filename) return;
+  const url = `${import.meta.env.BASE_URL}textures/${filename}`;
+  const isTiff = /\.tiff?$/i.test(filename);
+
+  if (isTiff) {
+    decodeDeflateTiffToTexture(url, colorSpace)
+      .then((tex) => {
+        if (tex) {
+          onReady(tex);
+          return;
+        }
+        new TIFFLoader(manager).load(
+          url,
+          (loaded) => {
+            loaded.colorSpace = colorSpace;
+            loaded.needsUpdate = true;
+            onReady(loaded);
+          },
+          undefined,
+          () => {}
+        );
+      })
+      .catch(() => {});
+    return;
+  }
+
+  new THREE.TextureLoader(manager).load(
+    url,
+    (loaded) => {
+      loaded.colorSpace = colorSpace;
+      loaded.needsUpdate = true;
+      onReady(loaded);
+    },
+    undefined,
+    () => {}
+  );
 }

@@ -6,7 +6,7 @@ import {
   createSunGlowMaterial,
   createAtmosphereMaterial,
 } from '../shaders/sunShader.js';
-import { loadBodyTexture } from '../utils/textureGenerator.js';
+import { loadBodyTexture, loadOptionalTexture } from '../utils/textureGenerator.js';
 
 function createOrbitLine(radius, opacity = 0.42) {
   const segments = 128;
@@ -150,14 +150,97 @@ export function createSolarSystem(scene, loadingManager) {
     tiltGroup.rotation.z = THREE.MathUtils.degToRad(data.tilt);
     systemGroup.add(tiltGroup);
 
-    const planetMaterial = new THREE.MeshStandardMaterial({
-      roughness: 0.75,
-      metalness: 0.05,
-    });
-    loadBodyTexture(data.texture, data.id, data.fallbackColor, loadingManager, (tex) => {
-      planetMaterial.map = tex;
-      planetMaterial.needsUpdate = true;
-    });
+    const isEarth = data.id === 'earth';
+    const earthShaderUniforms = {
+      uNightMap: { value: null },
+      uHasNightMap: { value: 0 },
+    };
+
+    const planetMaterial = isEarth
+      ? new THREE.MeshPhongMaterial({
+          specular: new THREE.Color(0x6688aa),
+          shininess: 22,
+          normalScale: new THREE.Vector2(0.85, 0.85),
+        })
+      : new THREE.MeshStandardMaterial({
+          roughness: 0.75,
+          metalness: 0.05,
+        });
+
+    if (isEarth) {
+      // Blend city lights on the night hemisphere opposite the Sun at [0,0,0].
+      planetMaterial.onBeforeCompile = (shader) => {
+        shader.uniforms.uNightMap = earthShaderUniforms.uNightMap;
+        shader.uniforms.uHasNightMap = earthShaderUniforms.uHasNightMap;
+
+        shader.vertexShader = shader.vertexShader
+          .replace(
+            '#include <common>',
+            `#include <common>
+            varying vec2 vEarthUv;
+            varying vec3 vEarthWorldPos;
+            varying vec3 vEarthWorldNormal;`
+          )
+          .replace(
+            '#include <worldpos_vertex>',
+            `#include <worldpos_vertex>
+            vEarthUv = uv;
+            vEarthWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+            vEarthWorldNormal = normalize(mat3(modelMatrix) * objectNormal);`
+          );
+
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            '#include <common>',
+            `#include <common>
+            uniform sampler2D uNightMap;
+            uniform float uHasNightMap;
+            varying vec2 vEarthUv;
+            varying vec3 vEarthWorldPos;
+            varying vec3 vEarthWorldNormal;`
+          )
+          .replace(
+            '#include <emissivemap_fragment>',
+            `#include <emissivemap_fragment>
+            vec3 toSun = normalize(-vEarthWorldPos);
+            float sunFacing = dot(normalize(vEarthWorldNormal), toSun);
+            float nightFactor = smoothstep(0.18, -0.22, sunFacing);
+            vec3 nightSample = texture2D(uNightMap, vEarthUv).rgb;
+            totalEmissiveRadiance += nightSample * nightFactor * uHasNightMap * 1.15;`
+          );
+      };
+    }
+
+    const initialMap = loadBodyTexture(
+      data.texture,
+      data.id,
+      data.fallbackColor,
+      loadingManager,
+      (tex) => {
+        planetMaterial.map = tex;
+        planetMaterial.needsUpdate = true;
+      }
+    );
+    planetMaterial.map = initialMap;
+
+    if (data.nightTexture) {
+      loadOptionalTexture(data.nightTexture, THREE.SRGBColorSpace, loadingManager, (tex) => {
+        earthShaderUniforms.uNightMap.value = tex;
+        earthShaderUniforms.uHasNightMap.value = 1;
+      });
+    }
+    if (data.normalTexture) {
+      loadOptionalTexture(data.normalTexture, THREE.NoColorSpace, loadingManager, (tex) => {
+        planetMaterial.normalMap = tex;
+        planetMaterial.needsUpdate = true;
+      });
+    }
+    if (data.specularTexture) {
+      loadOptionalTexture(data.specularTexture, THREE.NoColorSpace, loadingManager, (tex) => {
+        planetMaterial.specularMap = tex;
+        planetMaterial.needsUpdate = true;
+      });
+    }
 
     const planetMesh = new THREE.Mesh(
       new THREE.SphereGeometry(data.radius, 48, 32),
@@ -170,7 +253,7 @@ export function createSolarSystem(scene, loadingManager) {
       const cloudMat = new THREE.MeshStandardMaterial({
         color: 0xffffff,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.52,
         depthWrite: false,
         roughness: 0.9,
       });

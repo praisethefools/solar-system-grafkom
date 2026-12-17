@@ -53,5 +53,5 @@ npm run preview
 
 ## Sumber Aset & Penggunaan AI
 
-- **Tekstur:** Solar System Scope (CC0 / Public Domain) di `public/textures/` (`sun.jpg`, `mercury.jpg`, `venus.jpg`, `venus_atmosphere.jpg`, `earth_daymap.jpg`, `earth_clouds.jpg`, `mars.jpg`, `jupiter.jpg`, `saturn.jpg`, `saturn_ring_alpha.png`, `uranus.jpg`, `moon.jpg`, `stars_milky_way.jpg`), dilengkapi generator tekstur prosedural internal (`src/utils/textureGenerator.js`) sebagai fallback otomatis.
+- **Tekstur:** Solar System Scope (CC0 / Public Domain) di `public/textures/` (`sun.jpg`, `mercury.jpg`, `venus.jpg`, `venus_atmosphere.jpg`, `earth_daymap.jpg`, `earth_nightmap.jpg`, `earth_normal_map.tif`, `earth_specular_map.tif`, `earth_clouds.jpg`, `mars.jpg`, `jupiter.jpg`, `saturn.jpg`, `saturn_ring_alpha.png`, `uranus.jpg`, `moon.jpg`, `stars_milky_way.jpg`), dilengkapi generator tekstur prosedural internal (`src/utils/textureGenerator.js`) sebagai fallback otomatis.
 - **Penggunaan AI:** AI generatif digunakan sebagai alat bantu dalam penyusunan kode modular, shader GLSL, dan perapian UI. Seluruh anggota kelompok memahami dan siap menjelaskan alur kode serta konsep grafika yang diterapkan.
