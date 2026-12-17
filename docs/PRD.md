@@ -1,10 +1,7 @@
 # Product Requirements Document (PRD)
 ## Solar System Explorer 3D (Three.js)
 
-**Institusi:** Institut Teknologi Sepuluh Nopember (ITS) — Departemen Teknik Informatika  
 **Platform:** Web (`Three.js 0.187.0` + `Vite 8.4.4` + Vanilla JavaScript)  
-**Tim:** 3 mahasiswa (daftar anggota di `README.md`)  
-**Status dokumen:** Tersinkronisasi dengan implementasi kode aktual di `main`.
 
 ---
 
