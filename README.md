@@ -164,6 +164,7 @@ npm run preview
 │       ├── mars.jpg                  # Tekstur permukaan Mars
 │       ├── mercury.jpg               # Tekstur kawah Merkurius
 │       ├── moon.jpg                  # Tekstur permukaan Bulan
+│       ├── neptune.jpg               # Tekstur atmosfer Neptunus
 │       ├── saturn.jpg                # Tekstur permukaan Saturnus
 │       ├── saturn_ring_alpha.png     # Tekstur cincin Saturnus dengan kanal alfa
 │       ├── stars_milky_way.jpg       # Tekstur kubah langit Bima Sakti
@@ -228,14 +229,14 @@ THREE.Scene
 - **Penskalaan pada `SystemGroup`:** Slider skala mengubah skala `<Planet>SystemGroup` (bukan `OrbitGroup` atau mesh tunggal), sehingga jarak orbit tetap sedangkan Bulan dan cincin Saturnus ikut membesar secara proporsional bersama planet induknya.
 - **Raycasting via `HitSphere` tak terlihat:** Objek kecil seperti Merkurius (`0.45 u`) dan Bulan (`0.26 u`) diberi bola target `max(1.6 × radius, 0.9)` agar tetap mudah diklik, sekaligus membedakan klik vs drag dengan ambang geser `5 px`.
 - **Dekoder TIFF `DecompressionStream` & *day/night shader* Bumi:** File `earth_normal_map.tif` dan `earth_specular_map.tif` berukuran 8K dengan kompresi `adobe_deflate` + *predictor* `2` didekode per strip menggunakan `UTIF.decode` dan `DecompressionStream('deflate')` serta di-*downsample* ke lebar `2048 px` di `src/utils/textureGenerator.js`, lalu dipadukan dengan `earth_nightmap.jpg` melalui `onBeforeCompile` pada `MeshPhongMaterial` Bumi.
-- **Fallback tekstur prosedural otomatis:** Bila tekstur file di `public/textures/` gagal dimuat atau belum tersedia (seperti `neptune.jpg` yang belum ada di folder tersebut), `loadBodyTexture()` langsung menyediakan tekstur Canvas prosedural dari `createProceduralTexture()`.
+- **Fallback tekstur prosedural otomatis:** Bila berkas tekstur di `public/textures/` gagal dimuat atau belum tersedia, `loadBodyTexture()` langsung menyediakan tekstur Canvas prosedural dari `createProceduralTexture()`.
 - **Culling dan prioritas label CSS2D:** `updateLabels()` di `src/scene/createSolarSystem.js` menurunkan opasitas label sesuai jarak kamera, menyembunyikan label Bulan kecuali Bumi/Bulan dipilih atau kamera berjarak `< 25` dari Bumi, dan menyembunyikan label berprioritas lebih rendah bila jaraknya `< 40 px` atau kotak labelnya bertumpuk.
 
 ## Sumber Aset & Kredit
 
 ### Tekstur (`public/textures/`)
 
-Sumber pasti dan lisensi per berkas masih perlu diverifikasi oleh tim *(catatan di `index.html` dan `README` sebelumnya merujuk pada Solar System Scope dengan lisensi CC0 / Public Domain)*.
+Seluruh berkas tekstur di `public/textures/` berasal dari Solar System Scope dengan lisensi CC BY 4.0.
 
 | File Tekstur | Sumber (URL) | Lisensi |
 | --- | --- | --- |
@@ -254,6 +255,7 @@ Sumber pasti dan lisensi per berkas masih perlu diverifikasi oleh tim *(catatan 
 | `public/textures/saturn.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
 | `public/textures/saturn_ring_alpha.png` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
 | `public/textures/uranus.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
+| `public/textures/neptune.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
 | `public/textures/stars_milky_way.jpg` | [Link](https://www.solarsystemscope.com/textures/) | lisensi CC BY 4.0  |
 
 ### Pustaka & Font Pihak Ketiga
@@ -277,7 +279,6 @@ Pengujian fungsional dan visual dilakukan melalui build produksi Vite serta peng
 
 ## Batasan & Pengembangan Lanjutan
 
-- `neptune.jpg` belum tersedia di `public/textures/`, sehingga Neptunus saat ini dirender memakai tekstur Canvas prosedural dari `src/utils/textureGenerator.js`.
 - Skala radius, jarak orbit, dan kecepatan revolusi bersifat edukatif dan tidak merepresentasikan skala astronomi nyata.
 - Bayangan antar-objek (`castShadow` / `receiveShadow`) tidak diaktifkan demi menjaga performa pada GPU terintegrasi.
 - Belum tersedia objek sabuk Kuiper/Pluto, dukungan WebXR/VR, maupun efek audio.
