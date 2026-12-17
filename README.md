@@ -5,7 +5,7 @@ Simulasi tata surya 3D interaktif berbasis web untuk Final Project mata kuliah G
 ![Three.js](https://img.shields.io/badge/Three.js-0.187.0-000000?logo=threedotjs)
 ![Vite](https://img.shields.io/badge/Vite-8.4.4-646CFF?logo=vite&logoColor=white)
 ![License](https://img.shields.io/badge/License-TODO-lightgrey)
-![Live Demo](https://img.shields.io/badge/Live%20Demo-TODO-orange)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-ffb86b)](https://praisethefools.github.io/solar-system-grafkom/)
 
 ## Anggota
 
@@ -18,7 +18,7 @@ Simulasi tata surya 3D interaktif berbasis web untuk Final Project mata kuliah G
 
 ## Tangkapan Layar & Live Demo
 
-**Live Demo:** TODO: isi URL deploy
+**Live Demo:** https://praisethefools.github.io/solar-system-grafkom/ *(dideploy otomatis via `.github/workflows/deploy.yml`)*
 
 ![Tampilan overview tata surya 3D pada layar desktop 1440x900](docs/screenshots/overview.png)
 
@@ -138,6 +138,9 @@ npm run preview
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── deploy.yml                # Workflow GitHub Actions untuk build dan deploy ke GitHub Pages
 ├── .gitignore                        # Mengecualikan node_modules, dist, dan file sistem OS
 ├── index.html                        # Kerangka HTML, HUD glassmorphism, popover Pengaturan, dan modal Panduan
 ├── package.json                      # Konfigurasi modul ESM, skrip Vite, serta versi eksak three & vite
