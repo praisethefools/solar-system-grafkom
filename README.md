@@ -18,7 +18,7 @@ Simulasi tata surya 3D interaktif berbasis web untuk Final Project mata kuliah G
 
 ## Tangkapan Layar & Live Demo
 
-**Live Demo:** https://praisethefools.github.io/solar-system-grafkom/ *(dideploy otomatis via `.github/workflows/deploy.yml`)*
+**Live Demo:** [Here](https://praisethefools.github.io/solar-system-grafkom/)
 
 ![Tampilan overview tata surya 3D pada layar desktop 1440x900](docs/screenshots/overview.png)
 
