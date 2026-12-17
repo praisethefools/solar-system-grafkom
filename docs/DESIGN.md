@@ -22,7 +22,7 @@ Dokumen ini mendefinisikan arsitektur teknis, *scene graph*, parameter visual, a
 THREE.Scene
 ├── MilkyWayDome       (Mesh SphereGeometry r=420, BackSide, stars_milky_way.jpg)
 ├── Starfield          (Points, 2500 bintang pada radius 180–350)
-├── AsteroidBelt       (Points, 1200 partikel pada radius 26–30, berotasi perlahan)
+├── AsteroidBelt       (Group, radius 26–30: 480 batu 3D InstancedMesh + 720 debu Points, berotasi perlahan)
 ├── Lighting
 │   ├── PointLight     (posisi [0,0,0], intensity 2.5, decay 0)
 │   └── AmbientLight   (intensity 0.45)

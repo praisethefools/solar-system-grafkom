@@ -48,7 +48,7 @@ Solar System Explorer 3D memvisualisasikan Matahari, delapan planet hingga Neptu
 - Custom GLSL Shader pada Matahari (`uTime`, *fbm value noise*, dan rim Fresnel) ditambah lapisan pendar aditif (`BackSide`).
 - Shader atmosfer Fresnel pada Bumi, lapisan awan Bumi berotasi terpisah, serta lapisan atmosfer pada Venus.
 - Material khusus Bumi (`MeshPhongMaterial` + `onBeforeCompile`) yang memadukan tekstur siang, normal map relief, specular map lautan, dan lampu kota sisi malam berdasarkan arah ke Matahari.
-- Particle System menggunakan `THREE.Points` untuk `2.500` bintang (*Starfield*) dan `1.200` partikel sabuk asteroid, dilengkapi kubah latar Bima Sakti.
+- Particle System hibrida untuk `2.500` bintang (*Starfield*, `THREE.Points` dengan sprite radial lembut) dan sabuk asteroid (`480` batu 3D bertekstur via `THREE.InstancedMesh` + `720` partikel debu halus via `THREE.Points`), dilengkapi kubah latar Bima Sakti.
 
 ### Antarmuka Pengguna (UI)
 - HUD mengambang bergaya *glassmorphism* di atas kanvas penuh (`position: fixed; inset: 0`), dilengkapi fallback untuk browser tanpa dukungan `backdrop-filter`.
@@ -67,7 +67,7 @@ Solar System Explorer 3D memvisualisasikan Matahari, delapan planet hingga Neptu
 | Pencahayaan | `PointLight` di pusat `[0, 0, 0]` (`intensity` default `2.5`, `decay = 0`) dan `AmbientLight` (`intensity` default `0.45`) dengan kontrol slider langsung | `src/scene/createLights.js` (`createLights`, `setSunIntensity`, `setAmbientIntensity`) |
 | Animasi | Loop `requestAnimationFrame` dengan pembatasan `delta <= 0.05` detik untuk revolusi orbit, rotasi sumbu, rotasi awan, rotasi sabuk asteroid, `uTime` shader, dan transisi kamera/skala | `src/main.js` (`animate`), `src/scene/createSolarSystem.js` (`update`), `src/scene/createParticles.js` (`update`) |
 | Interaksi | Raycasting klik/hover pada `HitSphere` dengan ambang drag `5 px`, pintasan keyboard, serta kontrol DOM HUD (*slider*, *switch*, *bottom sheet* seluler) | `src/interactions/raycaster.js` (`setupRaycaster`), `src/interactions/keyboard.js` (`setupKeyboard`), `src/interactions/uiController.js` (`initUI`) |
-| Bonus: Particle System | `2.500` partikel bintang acak pada bola radius `180–350` dan `1.200` partikel sabuk asteroid pada radius `26–30` memakai `THREE.Points` dan `BufferGeometry` | `src/scene/createParticles.js` (`createParticles`, `createStarfield`, `createAsteroidBelt`) |
+| Bonus: Particle System | `2.500` bintang bersprite radial (`THREE.Points`, radius `180–350`) serta sabuk asteroid hibrida radius `26–30`: `480` batu 3D bertekstur (`THREE.InstancedMesh` + `IcosahedronGeometry` teracak) dan `720` partikel debu halus (`THREE.Points`) | `src/scene/createParticles.js` (`createParticles`, `createStarfield`, `createAsteroidBelt`) |
 | Bonus: Shader Programming | Vertex & Fragment GLSL untuk plasma Matahari (`fbm` 3D + aliran UV + Fresnel), glow korona Matahari (`BackSide` aditif), atmosfer Fresnel Bumi, serta injeksi *nightmap* Bumi | `src/shaders/sunShader.js` (`createSunMaterial`, `createSunGlowMaterial`, `createAtmosphereMaterial`), `src/scene/createSolarSystem.js` |
 
 ## Kontrol
@@ -204,7 +204,7 @@ Aplikasi tidak memakai framework state eksternal; seluruh status simulasi disimp
 THREE.Scene
 ├── MilkyWayDome (Mesh BackSide, stars_milky_way.jpg)
 ├── Starfield (Points, 2500 bintang)
-├── AsteroidBelt (Points, 1200 partikel, radius 26-30)
+├── AsteroidBelt (Group, radius 26-30: 480 batu 3D InstancedMesh + 720 debu Points)
 ├── PointLight [0, 0, 0] + AmbientLight
 ├── SunGroup
 │   ├── SunMesh (ShaderMaterial uTime + sun.jpg)

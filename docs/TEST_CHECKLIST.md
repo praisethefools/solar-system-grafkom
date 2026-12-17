@@ -4,7 +4,7 @@ Hasil pengujian pada build produksi (`npm run build` + `vite preview` di `http:/
 
 | ID | Kriteria | Status | Catatan Uji |
 | --- | --- | --- | --- |
-| AC-01 | Seluruh 13 objek (termasuk Uranus & Neptunus) tampil dan bergerak/berputar sesuai tabel data | [✓] | Seluruh 10 benda langit (`0`–`9`), cincin Saturnus, Asteroid Belt (`1.200` partikel), serta Starfield (`2.500` partikel) + `MilkyWayDome` tampil dan bergerak sesuai `planetsData.js` dengan `0` console/page error. |
+| AC-01 | Seluruh 13 objek (termasuk Uranus & Neptunus) tampil dan bergerak/berputar sesuai tabel data | [✓] | Seluruh 10 benda langit (`0`–`9`), cincin Saturnus, Asteroid Belt hibrida (`480` batu 3D `InstancedMesh` + `720` partikel debu `Points`), serta Starfield (`2.500` partikel) + `MilkyWayDome` tampil dan bergerak sesuai `planetsData.js` dengan `0` console/page error. |
 | AC-02 | Klik planet -> kamera mulai berpindah < 100 ms dan Info Card muncul | [✓] | Klik raycast Matahari di `<canvas>` dan klik tombol Bumi langsung memicu transisi kamera dan membuka `#info-card.is-open` dalam 1 frame; waktu roundtrip end-to-end tool UI terukur ~648–708 ms termasuk overhead auto-wait browser. |
 | AC-03 | Saat follow, planet tetap berada di tengah layar +-10% selama 30 detik pada kecepatan 1x | [✓] | Diuji pada Bumi selama 30 detik (`1.0x`, sampel tiap 5 detik): sudut orbit bergerak kontinu dan offset horizontal tetap dalam `-8.38%..+6.13%` (di dalam batas `±10%`). |
 | AC-04 | Pause menghentikan orbit & rotasi, tetapi `OrbitControls` tetap responsif | [✓] | Jeda (`Space`) membekukan sudut orbit (`191.4°`) dan rotasi (`299.3°`) selama 1,5 detik, sementara drag `<canvas>` tetap menggeser sudut pandang kamera dengan `0` error. |

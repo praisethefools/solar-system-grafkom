@@ -29,7 +29,7 @@ Tujuan:
 | 9 | Cincin Saturnus | `RingGeometry` dengan UV radial, `saturn_ring_alpha.png`, `DoubleSide` |
 | 10 | Uranus | Kemiringan sumbu `97.8°`, tekstur `uranus.jpg` |
 | 11 | Neptunus | Planet terluar (`64 u`), tekstur `neptune.jpg` |
-| 12 | Sabuk Asteroid | `1.200` partikel (`THREE.Points`, radius `26–30`) |
+| 12 | Sabuk Asteroid | `480` batu 3D (`THREE.InstancedMesh`) + `720` partikel debu (`THREE.Points`), radius `26–30` |
 | 13 | Starfield & Kubah Bima Sakti | `2.500` partikel bintang + `MilkyWayDome` (`stars_milky_way.jpg`) |
 | + | Garis orbit | Satu `LineLoop` per planet + Bulan (tidak dihitung sebagai objek tersendiri) |
 
@@ -64,7 +64,7 @@ Tujuan:
 | Bantuan | Ada | Modal Panduan (`?`/`H`) berisi kontrol mouse/sentuh, shortcut, konsep grafika, kredit tekstur, dan penggunaan AI |
 
 ## 4. Fitur Bonus
-1. **Particle System** — Starfield (`2.500` partikel `THREE.Points`) dan Asteroid Belt (`1.200` partikel `THREE.Points`, berotasi perlahan).
+1. **Particle System** — Starfield (`2.500` partikel `THREE.Points` bersprite radial) dan Asteroid Belt hibrida (`480` batu 3D `THREE.InstancedMesh` + `720` partikel debu `THREE.Points`, berotasi perlahan).
 2. **Shader Programming** — Custom GLSL shader Matahari (`fbm` 3D + aliran UV + Fresnel), *glow* korona aditif, atmosfer Fresnel Bumi, dan injeksi shader *day/night* Bumi (`onBeforeCompile`).
 
 ## 5. Kebutuhan Fungsional
