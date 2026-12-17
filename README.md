@@ -275,7 +275,7 @@ AI generatif digunakan sebagai alat bantu selama pengembangan proyek ini.
 
 ## Pengujian
 
-Pengujian fungsional dan visual dilakukan melalui build produksi Vite serta pengecekan manual pada browser di ukuran layar desktop (`1440x900`), tablet (`820x1180`), dan seluler (`390x844`), mencakup pemuatan seluruh tekstur, kontrol mouse/sentuh, pintasan keyboard, Info Card, popover/bottom sheet Pengaturan, serta modal Panduan. Daftar kriteria penerimaan lengkap tersedia di [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) (saat ini baru `AC-01` yang ditandai selesai; butir `AC-02`–`AC-12` masih perlu dicentang tim setelah uji akhir pada perangkat target).
+Pengujian fungsional dan visual dilakukan melalui build produksi Vite serta pengecekan manual dan terotomasi di browser pada ukuran layar desktop (`1440x900`), tablet (`820x1180`), dan seluler (`390x844`), mencakup pemuatan seluruh tekstur, kontrol mouse/sentuh, pintasan keyboard, Info Card, popover/bottom sheet Pengaturan, fallback prosedural, serta modal Panduan. Hasil verifikasi kriteria penerimaan tercatat di [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) (`AC-01`–`AC-11` lulus; `AC-12` teruji lokal dan menunggu URL deploy publik).
 
 ## Batasan & Pengembangan Lanjutan
 
