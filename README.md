@@ -4,7 +4,7 @@ Simulasi tata surya 3D interaktif berbasis web untuk Final Project mata kuliah G
 
 ![Three.js](https://img.shields.io/badge/Three.js-0.187.0-000000?logo=threedotjs)
 ![Vite](https://img.shields.io/badge/Vite-8.4.4-646CFF?logo=vite&logoColor=white)
-![License](https://img.shields.io/badge/License-TODO-lightgrey)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-ffb86b)](https://praisethefools.github.io/solar-system-grafkom/)
 
 ## Anggota
@@ -115,7 +115,7 @@ Tabel berikut dipetakan langsung dari `src/interactions/keyboard.js` (pintasan o
 ## Instalasi & Menjalankan
 
 ### Prasyarat
-- **Node.js:** `Node.js 18+` *(TODO: konfirmasi versi minimum tim; `package.json` belum mencantumkan field `"engines"`, proyek ini diverifikasi berjalan pada Node `v24.14.1` dan Vite `8.4.4`)*.
+- **Node.js:** `Node.js 20.19+` atau `22.12+` *(sesuai syarat `engines.node` pada Vite `8.4.4`; proyek ini diverifikasi berjalan pada Node `v24.14.1` secara lokal dan Node `22` di GitHub Actions)*.
 - **npm** (terpasang bersama Node.js) dan browser desktop/seluler modern dengan dukungan WebGL.
 
 ### Perintah
@@ -143,6 +143,7 @@ npm run preview
 │       └── deploy.yml                # Workflow GitHub Actions untuk build dan deploy ke GitHub Pages
 ├── .gitignore                        # Mengecualikan node_modules, dist, dan file sistem OS
 ├── index.html                        # Kerangka HTML, HUD glassmorphism, popover Pengaturan, dan modal Panduan
+├── LICENSE                           # Lisensi MIT untuk kode sumber proyek
 ├── package.json                      # Konfigurasi modul ESM, skrip Vite, serta versi eksak three & vite
 ├── package-lock.json                 # Pengunci pohon dependensi npm
 ├── README.md                         # Dokumentasi utama proyek
@@ -278,7 +279,7 @@ AI generatif digunakan sebagai alat bantu selama pengembangan proyek ini.
 
 ## Pengujian
 
-Pengujian fungsional dan visual dilakukan melalui build produksi Vite serta pengecekan manual dan terotomasi di browser pada ukuran layar desktop (`1440x900`), tablet (`820x1180`), dan seluler (`390x844`), mencakup pemuatan seluruh tekstur, kontrol mouse/sentuh, pintasan keyboard, Info Card, popover/bottom sheet Pengaturan, fallback prosedural, serta modal Panduan. Hasil verifikasi kriteria penerimaan tercatat di [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) (`AC-01`–`AC-11` lulus; `AC-12` teruji lokal dan menunggu URL deploy publik).
+Pengujian fungsional dan visual dilakukan melalui build produksi Vite serta pengecekan manual dan terotomasi di browser pada ukuran layar desktop (`1440x900`), tablet (`820x1180`), dan seluler (`390x844`), mencakup pemuatan seluruh tekstur, kontrol mouse/sentuh, pintasan keyboard, Info Card, popover/bottom sheet Pengaturan, fallback prosedural, serta modal Panduan. Hasil verifikasi kriteria penerimaan tercatat di [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) (`AC-01`–`AC-12` seluruhnya lulus, termasuk verifikasi pada URL deploy publik di GitHub Pages).
 
 ## Batasan & Pengembangan Lanjutan
 
@@ -288,6 +289,7 @@ Pengujian fungsional dan visual dilakukan melalui build produksi Vite serta peng
 
 ## Lisensi
 
+- **Kode sumber:** Dilisensikan di bawah [MIT License](LICENSE).
 - **Aset tekstur:** Merujuk pada tabel [Sumber Aset & Kredit](#sumber-aset--kredit) di atas.
 
 ## Dokumen Terkait
