@@ -144,10 +144,6 @@ npm run preview
 ├── package-lock.json                 # Pengunci pohon dependensi npm
 ├── README.md                         # Dokumentasi utama proyek
 ├── vite.config.js                    # Konfigurasi Vite (base: './')
-├── anti-slop/                        # Catatan audit UI (Mode After)
-│   ├── audit-001-2026-12-17.md       # Laporan audit tahap konsol observatorium
-│   ├── audit-002-2026-12-17.md       # Laporan audit tahap redesain glassmorphism
-│   └── followup-002-2026-12-17.md    # Laporan perbaikan temuan audit #9-#13
 ├── docs/                             # Dokumentasi perencanaan, desain, uji, dan tangkapan layar
 │   ├── DESIGN.md                     # Dokumen desain sistem dan parameter visual
 │   ├── PRD.md                        # Product Requirements Document
